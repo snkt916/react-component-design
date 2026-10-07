@@ -1,0 +1,99 @@
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.table-container{
+    background-color: rgb(255, 255, 255);
+    width: 98vw;
+    max-width: 98vw;
+    overflow: auto;
+    padding: 0.5em;
+}
+
+.table-wrapper{
+    /* background-color: rgb(100, 99, 99); */
+    width: 100%;
+    border: 1px solid gray;
+     border-bottom: 0;
+    /* box-shadow: 2px 2px 6px gray; */
+    border-radius: 1em 1em 0 0 ;
+    overflow-x: scroll;
+}
+
+.dt-pagination-container{
+    padding: 1em;
+    display: flex;
+    justify-content: center;
+    gap: 0.5em;
+    border: 1px solid gray;
+    box-shadow: 2px 2px 6px gray;
+    border-radius: 0 0 1em 1em;
+    overflow-x: hidden;
+    min-height: 40px
+}
+
+.data-table{
+    table-layout: auto;
+    width: 100%;
+    min-width: 700px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #ffffff;
+}
+
+.data-table tr th, td{
+    /* border: 1px solid gray; */
+    padding: 1em 2em;
+    border-bottom: 1px solid #e5e7eb;
+   
+}
+
+.data-table tr th{
+    cursor: pointer;
+    text-align: left;
+}
+
+.data-table tr:hover{
+    background-color: rgb(232, 232, 232);
+    transition: all ease-in 0.1s;
+}
+
+.data-table td{
+   /* border: 1px solid gray; */
+}
+
+.dt-filter {
+    padding: 0.5em;
+    font-size: 1em;
+}
+
+
+
+.page-btn{
+    padding: .5em 1em;
+    background-color: rgb(255, 255, 255);
+    color: #000000;
+    font-size: 0.8em;
+    border: 1px solid gray;
+    cursor: pointer;
+}
+
+
+.page-btn:hover{
+    transition: all ease-in 0.3s;
+    background-color: rgb(24, 24, 25);
+    color: #ffffff;
+}
+
+.current{
+     background-color: rgb(247, 247, 247);
+      border: 2px solid rgb(0, 0, 0);
+}
+
+.page-btn-disabled{
+    padding: .5em 1em;
+    font-size: 0.8em;
+    border: 1px solid gray;
+    background-color: rgb(192, 191, 191);
+    color: #5b5959;
+}
