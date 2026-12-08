@@ -2,6 +2,9 @@
 
 A small React and TypeScript project with a reusable data table demo.
 
+<img width="2898" height="1440" alt="image" src="https://github.com/user-attachments/assets/4b68c30c-ba9b-4309-95d8-24751c57367d" />
+
+
 ## Getting started
 
 Install the dependencies and start the development server:
