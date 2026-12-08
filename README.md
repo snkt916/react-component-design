@@ -1,75 +1,84 @@
-# React + TypeScript + Vite
+# React Component Design
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React and TypeScript project with a reusable data table demo.
 
-Currently, two official plugins are available:
+## Getting started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install the dependencies and start the development server:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+To create a production build or run the linter:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
+npm run lint
 ```
+
+## Using the data table
+
+Import `DataTable` and provide rows, column definitions, row selection settings, and pagination settings. Column `id` values should match fields on each row. Set a `width` for every column.
+
+```tsx
+import DataTable from './components/DataTable/DataTable';
+
+type Person = {
+  id: number;
+  name: string;
+  email: string;
+};
+
+const people: Person[] = [
+  { id: 1, name: 'Avery Chen', email: 'avery@example.com' },
+  { id: 2, name: 'Jordan Lee', email: 'jordan@example.com' },
+];
+
+const columns: {
+  id: keyof Person;
+  label: string;
+  width: number;
+  isSortable?: boolean;
+  filter?: { enabled?: boolean };
+}[] = [
+  { id: 'name', label: 'Name', width: 180, isSortable: true },
+  { id: 'email', label: 'Email', width: 240, filter: { enabled: true } },
+];
+
+export function PeopleTable() {
+  return (
+    <DataTable<Person, keyof Person>
+      data={people}
+      columns={columns}
+      showRowSelection
+      uniqueIdentifierField="id"
+      showFilters
+      pagination={{ enabled: true, recordsPerPage: 5 }}
+    />
+  );
+}
+```
+
+### Props
+
+- `data`: the rows to display.
+- `columns`: column definitions. Each column needs an `id`, `label`, and numeric `width`. Set `filter: { enabled: true }` to show a text filter for that column. The table headers support sorting.
+- `showRowSelection`: shows selection checkboxes when true. Provide `uniqueIdentifierField` as well so each row can be identified.
+- `uniqueIdentifierField`: the field used to identify selected rows. It should have a unique value for each row.
+- `showFilters`: accepted by the component; filters are shown for columns whose `filter.enabled` is true.
+- `pagination`: set `enabled` to show pagination and provide `recordsPerPage` to set the page size.
+
+Columns can also define a `renderer` to customize cell content. It receives the cell value:
+
+```tsx
+{
+  id: 'email',
+  label: 'Email',
+  width: 240,
+  renderer: (value) => <a href={`mailto:${value}`}>{value}</a>,
+}
+```
+
+The included demo is in `src/pages/DataTableDemo.tsx`; the table component and its styles are in `src/components/DataTable/`.

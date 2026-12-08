@@ -195,7 +195,7 @@ function DataTable<T, K extends keyof T>(props: DataTableProps<T, K>) {
 
 
   const filteredData = useMemo(() => {
-    if (Object.entries.length === 0) return data;
+    if (Object.entries(Object(filtersApplied)).length === 0) return data;
 
     const applyFilter = (row: T) => {
       return Object.entries(Object(filtersApplied)).every((item) => {
@@ -210,7 +210,7 @@ function DataTable<T, K extends keyof T>(props: DataTableProps<T, K>) {
 
   // console.log(Object.entries(Object(filtersApplied)));
 
-  const sortedData = useMemo(() => sortBy ? filteredData.sort((a: T, b: T): number => {
+  const sortedData = useMemo(() => sortBy ? [...filteredData].sort((a: T, b: T): number => {
     const aSortBy = a[sortBy];
     const bSortBy = b[sortBy];
     const isAsc = sortDir === 'ASC';
@@ -220,6 +220,8 @@ function DataTable<T, K extends keyof T>(props: DataTableProps<T, K>) {
     return 0;
   }) : filteredData, [filteredData, sortBy, sortDir]);
 
+  console.log('sortedData', sortedData);
+  console.log('paginatedData', paginatedData);
 
 
 
@@ -251,7 +253,10 @@ function DataTable<T, K extends keyof T>(props: DataTableProps<T, K>) {
         </table>
       </div>
 
-      {pagination.enabled && <Pagination data={sortedData} pagination={pagination} setPaginatedData={setPaginatedData} />}
+      {pagination.enabled &&
+        <Pagination data={sortedData} pagination={pagination} setPaginatedData={setPaginatedData}
+        /* onChangeRecordsPerPage={onChangeRecordsPerPage} */
+        />}
     </div>
   )
 }

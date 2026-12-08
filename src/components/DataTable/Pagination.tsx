@@ -11,27 +11,39 @@ type PaginationProps<T> = {
     setPaginatedData: (d: T[]) => void
 };
 
+const RECORDS_PER_PAGE = [5, 10, 20, 50, 100];
+
 function Pagination<T>(props: PaginationProps<T>) {
     const { data, pagination, setPaginatedData } = props;
+    const [localRecordsPerPage, setLocalRecordsPerPage] = useState(5);
 
-    const [currentPage, setCurrentPage] = useState(0);
+    const [pageState, setPageState] = useState({ data, page: 0 });
+    const currentPage = pageState.data === data ? pageState.page : 0;
 
-    const startIdx = currentPage * pagination.recordsPerPage;
-    const endIdx = startIdx + pagination.recordsPerPage;
+    const { recordsPerPage = localRecordsPerPage } = pagination;
 
+    const startIdx = currentPage * recordsPerPage;
+    const endIdx = startIdx + recordsPerPage;
+
+    console.log("Pagination", { data, startIdx, endIdx, currentPage });
 
     useEffect(() => {
-        const paginatedData = pagination.recordsPerPage ? data.slice(startIdx, endIdx) : data;
+        const paginatedData = recordsPerPage ? data.slice(startIdx, endIdx) : data;
+        console.log('paginatedData', paginatedData);
         setPaginatedData(paginatedData);
-    }, [data, endIdx, pagination.recordsPerPage, setPaginatedData, startIdx]);
+    }, [data, endIdx, recordsPerPage, setPaginatedData, startIdx]);
 
 
-    const totalPages = Math.ceil(data.length / (pagination.recordsPerPage || 1));
+    const totalPages = Math.ceil(data.length / (recordsPerPage || 1));
 
     const paginatedPages = Array.from({ length: totalPages }).map((_, idx) => idx)
 
     const gotoPage = (pageNo: number) => {
-        setCurrentPage(pageNo);
+        setPageState({ data, page: pageNo });
+    }
+
+    const onChangeRecordsPerPage = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setLocalRecordsPerPage(Number(e.target.value));
     }
 
     return (
@@ -48,16 +60,12 @@ function Pagination<T>(props: PaginationProps<T>) {
 
                     <button disabled={totalPages === 0 || (currentPage + 1 === totalPages)} className={currentPage + 1 === totalPages ? 'page-btn-disabled' : 'page-btn'} onClick={() => gotoPage(currentPage + 1)}>→</button>
                 </div>
-                <div style={{ display: 'flex', gap: '1em', flex: 1, justifyContent: 'flex-end' }}>
+                {!recordsPerPage && <div style={{ display: 'flex', gap: '1em', flex: 1, justifyContent: 'flex-end' }}>
                     <label>Records per page: </label>
-                    <select value="Records per page">
-                        <option>5</option>
-                        <option>10</option>
-                        <option>20</option>
-                        <option>50</option>
-                        <option>100</option>
+                    <select value={localRecordsPerPage} onChange={onChangeRecordsPerPage} >
+                        {RECORDS_PER_PAGE.map((item) => <option>{item}</option>)}
                     </select>
-                </div>
+                </div>}
             </div>}
         </div>
     )

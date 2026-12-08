@@ -306,7 +306,7 @@ function DataTableDemo() {
         showRowSelection
         uniqueIdentifierField={'id'}
         showFilters
-        pagination={{ enabled: true, recordsPerPage: 5 }}
+        pagination={{ enabled: true, /* recordsPerPage: 5 */ }}
       />
 
     </section>
